@@ -128,6 +128,19 @@ end, {
     desc = "[F]ile [E]xplorer",
 })
 
+-- Copy file name:line:column into buffer
+vim.keymap.set("n", "<leader>fl", function()
+    local text = string.format(
+        "%s:%d:%d",
+        vim.fn.expand("%:p"),
+        vim.fn.line("."),
+        vim.fn.col(".")
+    )
+
+    vim.fn.setreg("+", text)
+end, { desc = "Copy [F]ile [L]ocation" })
+
+
 --Toggle Neo-Tree
 require("neo-tree").setup({})
 
